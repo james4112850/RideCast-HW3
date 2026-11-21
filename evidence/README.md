@@ -9,6 +9,7 @@
 | `tests-windows.txt` | Windows Python 執行的自動測試輸出。 |
 | `podman-build-test.txt` | Linux 上的 Podman 建置、無網路測試與瀏覽器啟動驗收。 |
 | `podman-demo.json` | 在 `podman run --network=none` 執行 CLI 的完整輸出。 |
+| `podman-live-trace.json` | 在 Podman 內以免金鑰的即時模式驗證臺北車站至武嶺的 9 個檢查點。兩小時追問沿用路線，只重新查詢預報。 |
 | `podman-ollama.json` | 容器透過測試主機網路呼叫容器外的 Ollama，擷取欄位後完成查詢。 |
 | `verification.json` | 測試數量、執行環境與版本摘要。 |
 

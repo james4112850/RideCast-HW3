@@ -1,0 +1,71 @@
+2026-11-22 Asia/Taipei | Debian 13 amd64 VM on Windows host
+Build: podman build -t ridecast-hw2 .
+Tests: podman run --rm --network=none ridecast-hw2 python -m unittest discover -s tests -v
+Offline demo: podman run --rm --network=none ridecast-hw2 python -m ridecast.cli --json
+Browser: Chrome loaded demo, displayed get_route trace, and verified the two-hour follow-up.
+HTTP verification: /_stcore/health returned ok.
+
+podman version 5.4.2
+STEP 1/12: FROM docker.io/library/python:3.12.12-slim-bookworm
+STEP 2/12: ENV PYTHONUNBUFFERED=1     PYTHONUTF8=1     PIP_DISABLE_PIP_VERSION_CHECK=1     HOME=/home/ridecast
+--> Using cache 7d7c0359f9f4e716aefa043aa7c9e020aac312a45242d84f76d0aa052f229c59
+--> 7d7c0359f9f4
+STEP 3/12: WORKDIR /app
+--> Using cache 0f7dc7cbbf78e787295c3c134fe9009b769af121a3c1c992df5f6b02b897b772
+--> 0f7dc7cbbf78
+STEP 4/12: COPY requirements.txt ./
+--> Using cache 62f46427fdb314092eb99b1c62ef8108656e66c70e9b00132012f89f7cda977a
+--> 62f46427fdb3
+STEP 5/12: RUN pip install --no-cache-dir -r requirements.txt     && useradd --create-home --uid 10001 ridecast
+--> Using cache 7f52d3fc50cf85f64a39b0b17319f05c2a820158f50eb825097be25a63a31f8a
+--> 7f52d3fc50cf
+STEP 6/12: COPY ridecast ./ridecast
+--> Using cache 8e450fb6459a667bed882738cebc71c159c5481fd72838fed9c989822a7019c2
+--> 8e450fb6459a
+STEP 7/12: COPY tests ./tests
+--> Using cache 81d0298390810cb66d5b59ba98fb280aa6b8e657c9e9c33389d767880b7e8c48
+--> 81d029839081
+STEP 8/12: COPY app.py ./
+--> Using cache da340d219f8370e61a784fd64d4e7422a8b38083efff56dd4da625d1bed6604e
+--> da340d219f83
+STEP 9/12: COPY .streamlit ./.streamlit
+--> Using cache e052d73afddaba1a028e79919be5562508e7d619bc3309e8bcb34dca8e0b92ab
+--> e052d73afdda
+STEP 10/12: USER ridecast
+--> Using cache eea91f399543bd73d0776136c5302274ed5b3243e4bb115f34ef4ed7663003e8
+--> eea91f399543
+STEP 11/12: EXPOSE 8501
+--> Using cache 604e1e1262a5e183ea2077ab58a51232d5b157d9324fd58674ac9a151e1fe27b
+--> 604e1e1262a5
+STEP 12/12: CMD ["python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+COMMIT ridecast-hw2
+--> 8bcc2969df1d
+Successfully tagged localhost/ridecast-hw2:latest
+8bcc2969df1d34e15134cf846b82c7445d513c1c2796ce5f0e516b0b7f7a7c7a
+test_17_exact_landmark_beats_partial_match_and_bus_stop (test_ridecast.GeocoderTests.test_17_exact_landmark_beats_partial_match_and_bus_stop) ... ok
+test_18_two_distinct_exact_results_require_confirmation (test_ridecast.GeocoderTests.test_18_two_distinct_exact_results_require_confirmation) ... ok
+test_14_timeout_attempt_limit (test_ridecast.RetryTests.test_14_timeout_attempt_limit) ... ok
+test_15_retryable_limit_recovers_on_second_attempt (test_ridecast.RetryTests.test_15_retryable_limit_recovers_on_second_attempt) ... ok
+test_16_bad_request_is_not_retried (test_ridecast.RetryTests.test_16_bad_request_is_not_retried) ... ok
+test_01_happy_path_and_real_sampling (test_ridecast.WorkflowTests.test_01_happy_path_and_real_sampling) ... ok
+test_02_ask_for_time_preserves_date_and_endpoints (test_ridecast.WorkflowTests.test_02_ask_for_time_preserves_date_and_endpoints) ... ok
+test_03_missing_destination_is_filled_next_turn (test_ridecast.WorkflowTests.test_03_missing_destination_is_filled_next_turn) ... ok
+test_04_shift_and_focus_reuse (test_ridecast.WorkflowTests.test_04_shift_and_focus_reuse) ... ok
+test_05_cross_midnight_uses_next_hour (test_ridecast.WorkflowTests.test_05_cross_midnight_uses_next_hour) ... ok
+test_06_outside_forecast_rejected_before_tools (test_ridecast.WorkflowTests.test_06_outside_forecast_rejected_before_tools) ... ok
+test_07_route_covered_but_last_hour_outside_forecast (test_ridecast.WorkflowTests.test_07_route_covered_but_last_hour_outside_forecast) ... ok
+test_08_invalid_demo_route_stops_after_route (test_ridecast.WorkflowTests.test_08_invalid_demo_route_stops_after_route) ... ok
+test_09_partial_weather_preserves_missing_values (test_ridecast.WorkflowTests.test_09_partial_weather_preserves_missing_values) ... ok
+test_10_next_hour_precipitation_and_start_hour_temperature (test_ridecast.WorkflowTests.test_10_next_hour_precipitation_and_start_hour_temperature) ... ok
+test_11_new_trip_does_not_inherit_departure (test_ridecast.WorkflowTests.test_11_new_trip_does_not_inherit_departure) ... ok
+test_12_model_output_only_uses_grounded_spans (test_ridecast.WorkflowTests.test_12_model_output_only_uses_grounded_spans) ... ok
+test_13_short_route_still_samples_both_endpoints (test_ridecast.WorkflowTests.test_13_short_route_still_samples_both_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.610s
+
+OK
+ridecast-hw2-demo
+d3c0e86c158c19fb41faecbf8e04d4ee1d5a826412123b9d1818f81f07f326b6
+CONTAINER ID  IMAGE                          COMMAND               CREATED                 STATUS                 PORTS                   NAMES
+d3c0e86c158c  localhost/ridecast-hw2:latest  python -m streaml...  Less than a second ago  Up Less than a second  0.0.0.0:8501->8501/tcp  ridecast-hw2-demo

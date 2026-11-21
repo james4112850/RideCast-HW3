@@ -1,0 +1,23 @@
+test_17_exact_landmark_beats_partial_match_and_bus_stop (test_ridecast.GeocoderTests.test_17_exact_landmark_beats_partial_match_and_bus_stop) ... ok
+test_18_two_distinct_exact_results_require_confirmation (test_ridecast.GeocoderTests.test_18_two_distinct_exact_results_require_confirmation) ... ok
+test_14_timeout_attempt_limit (test_ridecast.RetryTests.test_14_timeout_attempt_limit) ... ok
+test_15_retryable_limit_recovers_on_second_attempt (test_ridecast.RetryTests.test_15_retryable_limit_recovers_on_second_attempt) ... ok
+test_16_bad_request_is_not_retried (test_ridecast.RetryTests.test_16_bad_request_is_not_retried) ... ok
+test_01_happy_path_and_real_sampling (test_ridecast.WorkflowTests.test_01_happy_path_and_real_sampling) ... ok
+test_02_ask_for_time_preserves_date_and_endpoints (test_ridecast.WorkflowTests.test_02_ask_for_time_preserves_date_and_endpoints) ... ok
+test_03_missing_destination_is_filled_next_turn (test_ridecast.WorkflowTests.test_03_missing_destination_is_filled_next_turn) ... ok
+test_04_shift_and_focus_reuse (test_ridecast.WorkflowTests.test_04_shift_and_focus_reuse) ... ok
+test_05_cross_midnight_uses_next_hour (test_ridecast.WorkflowTests.test_05_cross_midnight_uses_next_hour) ... ok
+test_06_outside_forecast_rejected_before_tools (test_ridecast.WorkflowTests.test_06_outside_forecast_rejected_before_tools) ... ok
+test_07_route_covered_but_last_hour_outside_forecast (test_ridecast.WorkflowTests.test_07_route_covered_but_last_hour_outside_forecast) ... ok
+test_08_invalid_demo_route_stops_after_route (test_ridecast.WorkflowTests.test_08_invalid_demo_route_stops_after_route) ... ok
+test_09_partial_weather_preserves_missing_values (test_ridecast.WorkflowTests.test_09_partial_weather_preserves_missing_values) ... ok
+test_10_next_hour_precipitation_and_start_hour_temperature (test_ridecast.WorkflowTests.test_10_next_hour_precipitation_and_start_hour_temperature) ... ok
+test_11_new_trip_does_not_inherit_departure (test_ridecast.WorkflowTests.test_11_new_trip_does_not_inherit_departure) ... ok
+test_12_model_output_only_uses_grounded_spans (test_ridecast.WorkflowTests.test_12_model_output_only_uses_grounded_spans) ... ok
+test_13_short_route_still_samples_both_endpoints (test_ridecast.WorkflowTests.test_13_short_route_still_samples_both_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.345s
+
+OK

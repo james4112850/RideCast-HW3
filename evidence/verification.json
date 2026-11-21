@@ -1,0 +1,7 @@
+{
+  "tests": 18,
+  "podman": "5.4.2",
+  "environment": "Linux amd64 on Windows (Debian 13 guest)",
+  "podman_summary": "Podman 5.4.2 已建置並啟動介面，離線容器內全部 18 項測試通過。",
+  "model_summary": "容器呼叫主機端 Ollama Qwen2.5 7B 也已驗證。"
+}

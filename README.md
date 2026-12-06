@@ -115,6 +115,7 @@ LangGraph 依輸入與行程狀態選擇單一時刻或 Planning 分支。起終
 | [hw2-baseline.zip](experiment/hw2-baseline.zip) | 作業 2 提交版 `0f93a98` 的原始 Python 套件，由 `git archive` 建立。 |
 | [run.py](experiment/run.py) | 以兩版原始 Agent 執行相同的自然語言題目，另比對逐分鐘參考解與固定出發時刻。兩版用相同路線、天氣、臺灣時間與模型設定。 |
 | [results.json](experiment/results.json) | 實際輸出、每案判定、前後追蹤、天氣批次數、快照與資料雜湊。 |
+| [驗收紀錄](evidence/hw3/README.md) | Podman 建置、離線測試、固定展示、即時 API 與瀏覽器操作的紀錄。 |
 
 11 個資料完整的規劃題，作業 2 直接完成 0 個，作業 3 完成 11 個。另有 4 個預報不足或輸入異常案例，皆得到預期的部分結果或補問。固定出發時刻與規劃最低分相比，有 6 個案例分數下降。這組實驗驗證了時間規劃、分數和錯誤分支，預報品質與路上天氣仍會受模型、地形及路線取樣影響。
 

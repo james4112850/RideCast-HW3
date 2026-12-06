@@ -1,0 +1,145 @@
+{
+  "mode": "即時查詢",
+  "turns": [
+    {
+      "clock": "2026-12-06T12:30:56.591871+08:00",
+      "status": "ok",
+      "error_code": "",
+      "answer": "預估降雨暴露最低的出發時間為 12/07 07:00。暴露分數為 2.15 分鐘。",
+      "trip": {
+        "origin": "臺北車站",
+        "destination": "武嶺",
+        "depart": null,
+        "focus": "全部",
+        "date_hint": "2026-12-07"
+      },
+      "elapsed_ms": 4878,
+      "route": {
+        "origin": "臺北車站（臺北市）",
+        "destination": "武嶺（南投縣仁愛鄉）",
+        "km": 289.246,
+        "seconds": 34306.449,
+        "source": "Valhalla／OpenStreetMap（一般機車）"
+      },
+      "weather": null,
+      "trace": [
+        {
+          "階段": "User Input",
+          "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 哪時出發較少遇雨"
+        },
+        {
+          "階段": "Decision",
+          "內容": "已取得比較條件，先查路線再規劃候選。"
+        },
+        {
+          "階段": "Tool Call",
+          "內容": "get_route",
+          "起點": "臺北車站",
+          "終點": "武嶺"
+        },
+        {
+          "階段": "Observation",
+          "內容": "Valhalla／OpenStreetMap（一般機車），289.2 km，9 個檢查點。",
+          "HTTP": [
+            {
+              "服務": "Photon",
+              "嘗試": 1,
+              "結果": 200
+            },
+            {
+              "服務": "Photon",
+              "嘗試": 1,
+              "結果": 200
+            },
+            {
+              "服務": "Valhalla",
+              "嘗試": 1,
+              "結果": 200
+            }
+          ]
+        },
+        {
+          "階段": "Decision",
+          "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+        },
+        {
+          "階段": "Tool Call",
+          "內容": "compare_departures",
+          "開始": "2026-12-07T07:00:00+08:00",
+          "結束": "2026-12-07T11:00:00+08:00",
+          "間隔分鐘": 60
+        },
+        {
+          "階段": "Observation",
+          "內容": "5 個候選，可評分 5 個。",
+          "來源": "Open-Meteo 逐時預報",
+          "HTTP": [
+            {
+              "服務": "Open-Meteo",
+              "嘗試": 1,
+              "結果": 200
+            }
+          ]
+        },
+        {
+          "階段": "Decision",
+          "內容": "預估降雨暴露最低的出發時間為 12/07 07:00。暴露分數為 2.15 分鐘。"
+        },
+        {
+          "階段": "Final",
+          "內容": "預估降雨暴露最低的出發時間為 12/07 07:00。暴露分數為 2.15 分鐘。",
+          "狀態": "ok"
+        }
+      ],
+      "comparison": {
+        "candidates": [
+          {
+            "departure": "2026-12-07 07:00:00+08:00",
+            "arrival": "2026-12-07 16:31:46+08:00",
+            "exposure_minutes": 2.15,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-12-07 08:00:00+08:00",
+            "arrival": "2026-12-07 17:31:46+08:00",
+            "exposure_minutes": 4.73,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-12-07 09:00:00+08:00",
+            "arrival": "2026-12-07 18:31:46+08:00",
+            "exposure_minutes": 8.91,
+            "peak_precipitation_mm": 0.2,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-12-07 10:00:00+08:00",
+            "arrival": "2026-12-07 19:31:46+08:00",
+            "exposure_minutes": 14.72,
+            "peak_precipitation_mm": 0.3,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-12-07 11:00:00+08:00",
+            "arrival": "2026-12-07 20:31:46+08:00",
+            "exposure_minutes": 21.67,
+            "peak_precipitation_mm": 0.3,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-12-07 07:00:00+08:00"
+        ],
+        "source": "Open-Meteo 逐時預報",
+        "retrieved": "2026-12-06 12:31:01.467462+08:00"
+      }
+    }
+  ]
+}

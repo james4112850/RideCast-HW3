@@ -1,0 +1,123 @@
+{
+  "mode": "固定展示資料",
+  "turns": [
+    {
+      "clock": "2026-11-22T12:00:00+08:00",
+      "status": "ok",
+      "error_code": "",
+      "answer": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 142.24 分鐘。",
+      "trip": {
+        "origin": "臺北車站",
+        "destination": "武嶺",
+        "depart": null,
+        "focus": "全部",
+        "date_hint": "2026-11-23"
+      },
+      "elapsed_ms": 229,
+      "route": {
+        "origin": "臺北車站",
+        "destination": "武嶺",
+        "km": 292.8,
+        "seconds": 30600,
+        "source": "合成路線／課堂展示"
+      },
+      "weather": null,
+      "trace": [
+        {
+          "階段": "User Input",
+          "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 哪時出發較少遇雨"
+        },
+        {
+          "階段": "Decision",
+          "內容": "已取得比較條件，先查路線再規劃候選。"
+        },
+        {
+          "階段": "Tool Call",
+          "內容": "get_route",
+          "起點": "臺北車站",
+          "終點": "武嶺"
+        },
+        {
+          "階段": "Observation",
+          "內容": "合成路線／課堂展示，292.8 km，9 個檢查點。",
+          "HTTP": []
+        },
+        {
+          "階段": "Decision",
+          "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+        },
+        {
+          "階段": "Tool Call",
+          "內容": "compare_departures",
+          "開始": "2026-11-23T07:00:00+08:00",
+          "結束": "2026-11-23T11:00:00+08:00",
+          "間隔分鐘": 60
+        },
+        {
+          "階段": "Observation",
+          "內容": "5 個候選，可評分 5 個。",
+          "來源": "合成天氣／課堂展示",
+          "HTTP": []
+        },
+        {
+          "階段": "Decision",
+          "內容": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 142.24 分鐘。"
+        },
+        {
+          "階段": "Final",
+          "內容": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 142.24 分鐘。",
+          "狀態": "ok"
+        }
+      ],
+      "comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 15:30:00+08:00",
+            "exposure_minutes": 236.36,
+            "peak_precipitation_mm": 1.8,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 16:30:00+08:00",
+            "exposure_minutes": 218.36,
+            "peak_precipitation_mm": 1.8,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 17:30:00+08:00",
+            "exposure_minutes": 195.97,
+            "peak_precipitation_mm": 1.8,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 18:30:00+08:00",
+            "exposure_minutes": 169.88,
+            "peak_precipitation_mm": 1.2,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 19:30:00+08:00",
+            "exposure_minutes": 142.24,
+            "peak_precipitation_mm": 0.9,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 11:00:00+08:00"
+        ],
+        "source": "合成天氣／課堂展示",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      }
+    }
+  ]
+}

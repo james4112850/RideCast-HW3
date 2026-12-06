@@ -1,0 +1,21 @@
+{
+  "podman_version": "5.4.2",
+  "unit_tests": 25,
+  "experiment_tests": 15,
+  "browser": {
+    "platform": "Chrome headless",
+    "best_time": "2026-11-23 11:00:00+08:00",
+    "candidates": 5,
+    "compared_and_downloaded_trace": true,
+    "opened_recommended_departure": true,
+    "shifted_departure": true
+  },
+  "live": {
+    "clock": "2026-12-06T12:30:56.591871+08:00",
+    "km": 289.246,
+    "points": 9,
+    "candidate_count": 5,
+    "weather_batches": 1,
+    "weather_http_attempts": 1
+  }
+}

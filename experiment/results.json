@@ -1,0 +1,3491 @@
+{
+  "baseline_commit": "0f93a989faecfc2723870e91ff8a679a8788d5e4",
+  "baseline_sha256": "3372f221f25153f12e233a381ae171806e2bc7002fc3bd4935fc890f0b5c42f6",
+  "dataset_sha256": "fcfe1f5ff7b1bb4ccb767b22be9f67e5b4e1f4aca370d2a8fa6b4f4320992dca",
+  "executed_at": "2026-12-06T12:30:52+08:00",
+  "experiment_clock": "2026-11-22T12:00:00+08:00",
+  "python": "3.12.12",
+  "platform": "Linux",
+  "summary": {
+    "pass": 15,
+    "total": 15,
+    "feasible_total": 11,
+    "before_completed": 0,
+    "after_pass": 11,
+    "guards_total": 4,
+    "guards_pass": 4,
+    "improved": 6,
+    "mean_before_min": 43.36,
+    "mean_after_min": 21.18
+  },
+  "cost_p01": {
+    "hw2_manual_grid": {
+      "turns": 5,
+      "route_queries": 1,
+      "weather_batches": 5,
+      "median_local_ms": 11.155,
+      "repetitions": 7
+    },
+    "hw3_planned_grid": {
+      "turns": 1,
+      "route_queries": 1,
+      "weather_batches": 1,
+      "median_local_ms": 2.545,
+      "repetitions": 7
+    }
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "name": "早雨晚晴",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          78,
+          66,
+          45,
+          24,
+          18
+        ],
+        "best": [
+          4
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，比較 07:00 到 11:00 何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 5
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，比較 07:00 到 11:00 何時出發較少遇雨？",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 18.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 18.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 11:00。暴露分數為 18.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 78.0,
+            "peak_precipitation_mm": 2.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 66.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 24.0,
+            "peak_precipitation_mm": 0.75,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 18.0,
+            "peak_precipitation_mm": 0.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 11:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 66.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 48.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P02",
+      "name": "早晴晚雨",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          3,
+          18,
+          48,
+          75,
+          84
+        ],
+        "best": [
+          0
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "比較明天早上七點到十一點哪時出發較少遇雨，從臺北車站到武嶺。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "比較明天早上七點到十一點哪時出發較少遇雨，從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "比較明天早上七點到十一點哪時出發較少遇雨，從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 3.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "比較明天早上七點到十一點哪時出發較少遇雨，從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 3.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 3.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 3.0,
+            "peak_precipitation_mm": 0.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 18.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 48.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 75.0,
+            "peak_precipitation_mm": 2.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 84.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 07:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 18.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 40%（測試終點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 40%（測試終點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 40%（測試終點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 15.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P03",
+      "name": "全天晴／全數同分",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "best": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 至 11:00 比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 至 11:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 至 11:00 比較出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 0.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 至 11:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 0.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 0.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 0.0,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 0.0,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 0.0,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 0.0,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 0.0,
+            "peak_precipitation_mm": 0.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 07:00:00+08:00",
+          "2026-11-23 08:00:00+08:00",
+          "2026-11-23 09:00:00+08:00",
+          "2026-11-23 10:00:00+08:00",
+          "2026-11-23 11:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 0.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 0%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 0%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 0%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 0.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P04",
+      "name": "全天雨／全數同分",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "best": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00～11:00 比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00～11:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00～11:00 比較出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 72.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00～11:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 72.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 72.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 07:00:00+08:00",
+          "2026-11-23 08:00:00+08:00",
+          "2026-11-23 09:00:00+08:00",
+          "2026-11-23 10:00:00+08:00",
+          "2026-11-23 11:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 72.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 80%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 0.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P05",
+      "name": "中段局部降雨",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          60,
+          30,
+          12,
+          30,
+          60
+        ],
+        "best": [
+          2
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，早上七點到十一點間何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，早上七點到十一點間何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，早上七點到十一點間何時出發較少遇雨？",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 09:00。暴露分數為 12.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，早上七點到十一點間何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 09:00。暴露分數為 12.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 09:00。暴露分數為 12.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 60.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 30.0,
+            "peak_precipitation_mm": 1.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 12.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 30.0,
+            "peak_precipitation_mm": 1.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 60.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 09:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 30.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 60%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 60%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 60%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 18.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P06",
+      "name": "半小時間隔與分段加權",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          36,
+          24,
+          33,
+          72
+        ],
+        "best": [
+          1
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:30",
+        "2026-11-23T08:00",
+        "2026-11-23T08:30",
+        "2026-11-23T09:00"
+      ],
+      "before_turns": [
+        {
+          "query": "起點：臺北車站；終點：武嶺；明天 07:30 到 09:00，每半小時比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "起點：臺北車站；終點：武嶺；明天 07:30 到 09:00，每半小時比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 1
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "起點：臺北車站；終點：武嶺；明天 07:30 到 09:00，每半小時比較出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 08:00。暴露分數為 24.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "起點：臺北車站；終點：武嶺；明天 07:30 到 09:00，每半小時比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:30:00+08:00",
+              "結束": "2026-11-23T09:00:00+08:00",
+              "間隔分鐘": 30
+            },
+            {
+              "階段": "Observation",
+              "內容": "4 個候選，可評分 4 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 08:00。暴露分數為 24.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 08:00。暴露分數為 24.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:30:00+08:00",
+            "arrival": "2026-11-23 09:00:00+08:00",
+            "exposure_minutes": 36.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 24.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:30:00+08:00",
+            "arrival": "2026-11-23 10:00:00+08:00",
+            "exposure_minutes": 33.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 72.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 08:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 24.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 20%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 20%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 20%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 0.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P07",
+      "name": "微幅差異／兩個最低分",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          27.3,
+          27,
+          27,
+          27.3,
+          27.3
+        ],
+        "best": [
+          1,
+          2
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 - 11:00 何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 - 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 - 11:00 何時出發較少遇雨？",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低，同分時刻為 11/23 08:00、11/23 09:00。暴露分數為 27.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 - 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 08:00、11/23 09:00。暴露分數為 27.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 08:00、11/23 09:00。暴露分數為 27.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 27.3,
+            "peak_precipitation_mm": 0.78,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 27.0,
+            "peak_precipitation_mm": 0.75,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 27.0,
+            "peak_precipitation_mm": 0.75,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 27.3,
+            "peak_precipitation_mm": 0.78,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 27.3,
+            "peak_precipitation_mm": 0.78,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 08:00:00+08:00",
+          "2026-11-23 09:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 27.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 30%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 30%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 30%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 2
+        },
+        "minutes_saved": 0.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P08",
+      "name": "跨午夜與跨日期時間窗",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          84,
+          36,
+          15,
+          9
+        ],
+        "best": [
+          3
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T23:30",
+        "2026-11-24T00:00",
+        "2026-11-24T00:30",
+        "2026-11-24T01:00"
+      ],
+      "before_turns": [
+        {
+          "query": "從臺北車站到武嶺，明天 23:30 到後天 01:00，每 30 分鐘比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "從臺北車站到武嶺，明天 23:30 到後天 01:00，每 30 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "從臺北車站到武嶺，明天 23:30 到後天 01:00，每 30 分鐘比較出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/24 01:00。暴露分數為 9.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "從臺北車站到武嶺，明天 23:30 到後天 01:00，每 30 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T23:30:00+08:00",
+              "結束": "2026-11-24T01:00:00+08:00",
+              "間隔分鐘": 30
+            },
+            {
+              "階段": "Observation",
+              "內容": "4 個候選，可評分 4 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/24 01:00。暴露分數為 9.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/24 01:00。暴露分數為 9.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 23:30:00+08:00",
+            "arrival": "2026-11-24 01:00:00+08:00",
+            "exposure_minutes": 84.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-24 00:00:00+08:00",
+            "arrival": "2026-11-24 01:30:00+08:00",
+            "exposure_minutes": 36.0,
+            "peak_precipitation_mm": 2.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-24 00:30:00+08:00",
+            "arrival": "2026-11-24 02:00:00+08:00",
+            "exposure_minutes": 15.0,
+            "peak_precipitation_mm": 0.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-24 01:00:00+08:00",
+            "arrival": "2026-11-24 02:30:00+08:00",
+            "exposure_minutes": 9.0,
+            "peak_precipitation_mm": 0.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-24 01:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T23:30",
+        "exposure_minutes": 84.0,
+        "turn": {
+          "query": "2026-11-23 23:30 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 100%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 23:30 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T23:30:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 100%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 100%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 75.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P09",
+      "name": "間隔未整除／保留時間窗終點",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          66,
+          30,
+          8
+        ],
+        "best": [
+          2
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T08:00",
+        "2026-11-23T08:45",
+        "2026-11-23T09:10"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，08:00 到 09:10，每 45 分鐘比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，08:00 到 09:10，每 45 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，08:00 到 09:10，每 45 分鐘比較出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 09:10。暴露分數為 8.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，08:00 到 09:10，每 45 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T08:00:00+08:00",
+              "結束": "2026-11-23T09:10:00+08:00",
+              "間隔分鐘": 45
+            },
+            {
+              "階段": "Observation",
+              "內容": "3 個候選，可評分 3 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 09:10。暴露分數為 8.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 09:10。暴露分數為 8.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 66.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:45:00+08:00",
+            "arrival": "2026-11-23 10:15:00+08:00",
+            "exposure_minutes": 30.0,
+            "peak_precipitation_mm": 2.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:10:00+08:00",
+            "arrival": "2026-11-23 10:40:00+08:00",
+            "exposure_minutes": 8.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 09:10:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 66.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 100%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 100%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 100%（測試中點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 58.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P10",
+      "name": "對話追問／沿用路線",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          15,
+          45,
+          75,
+          75,
+          75
+        ],
+        "best": [
+          0
+        ],
+        "tool_calls": [
+          "compare_departures"
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        {
+          "query": "07:00 到 11:00 何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 1
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        {
+          "query": "07:00 到 11:00 何時出發較少遇雨？",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 15.00 分鐘。",
+          "tools": [
+            "forecast"
+          ],
+          "tool_calls": [
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "沿用路線，依時間窗規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 15.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低的出發時間為 11/23 07:00。暴露分數為 15.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 15.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 75.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 75.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 75.0,
+            "peak_precipitation_mm": 2.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 07:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 45.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        "minutes_saved": 30.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P11",
+      "name": "部分時段缺降水機率",
+      "expected": {
+        "status": "partial",
+        "code": "comparison_incomplete",
+        "scores": [
+          36,
+          36,
+          36,
+          null,
+          null
+        ],
+        "best": [],
+        "candidate_statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "missing_probability",
+          "missing_probability"
+        ]
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，比較 07:00 到 11:00 的出發時間。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 的出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T07:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 4
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，比較 07:00 到 11:00 的出發時間。",
+          "status": "partial",
+          "error_code": "comparison_incomplete",
+          "answer": "有 2 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，比較 07:00 到 11:00 的出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 3 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "有 2 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。"
+            },
+            {
+              "階段": "Final",
+              "內容": "有 2 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。",
+              "狀態": "partial"
+            }
+          ],
+          "elapsed_ms": 4
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 36.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 36.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 36.0,
+            "peak_precipitation_mm": 1.0,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": null,
+            "peak_precipitation_mm": null,
+            "missing_minutes": 30.0,
+            "status": "missing_probability"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": null,
+            "peak_precipitation_mm": null,
+            "missing_minutes": 30.0,
+            "status": "missing_probability"
+          }
+        ],
+        "best_departures": [],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 36.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 40%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P12",
+      "name": "部分抵達超出預報",
+      "expected": {
+        "status": "partial",
+        "code": "comparison_incomplete",
+        "scores": [
+          54,
+          54,
+          null
+        ],
+        "best": [],
+        "candidate_statuses": [
+          "ok",
+          "ok",
+          "outside_forecast"
+        ]
+      },
+      "expected_departures": [
+        "2026-11-28T20:30",
+        "2026-11-28T21:30",
+        "2026-11-28T22:30"
+      ],
+      "before_turns": [
+        {
+          "query": "2026-11-28 從臺北車站到武嶺，比較 20:30 到 22:30 出發的時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-28 從臺北車站到武嶺，比較 20:30 到 22:30 出發的時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 41
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "2026-11-28 從臺北車站到武嶺，比較 20:30 到 22:30 出發的時間。",
+          "status": "partial",
+          "error_code": "comparison_incomplete",
+          "answer": "有 1 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-28 從臺北車站到武嶺，比較 20:30 到 22:30 出發的時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-28T20:30:00+08:00",
+              "結束": "2026-11-28T22:30:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "3 個候選，可評分 2 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "有 1 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。"
+            },
+            {
+              "階段": "Final",
+              "內容": "有 1 個候選缺少降水機率或超出預報範圍。表格列出可核對的分數，待全數可評分時才推薦。",
+              "狀態": "partial"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-28 20:30:00+08:00",
+            "arrival": "2026-11-28 22:00:00+08:00",
+            "exposure_minutes": 54.0,
+            "peak_precipitation_mm": 1.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-28 21:30:00+08:00",
+            "arrival": "2026-11-28 23:00:00+08:00",
+            "exposure_minutes": 54.0,
+            "peak_precipitation_mm": 1.5,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-28 22:30:00+08:00",
+            "arrival": "2026-11-29 00:00:00+08:00",
+            "exposure_minutes": null,
+            "peak_precipitation_mm": null,
+            "missing_minutes": 0,
+            "status": "outside_forecast"
+          }
+        ],
+        "best_departures": [],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-28T20:30",
+        "exposure_minutes": 54.0,
+        "turn": {
+          "query": "2026-11-28 20:30 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 60%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-28 20:30 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-28T20:30:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 60%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 60%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 3
+        }
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P13",
+      "name": "時間窗逆序",
+      "expected": {
+        "status": "clarify",
+        "code": "invalid_window",
+        "scores": [],
+        "best": [],
+        "tool_calls": []
+      },
+      "expected_departures": [],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，11:00 到 07:00 比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，11:00 到 07:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，11:00 到 07:00 比較出發時間。",
+          "status": "clarify",
+          "error_code": "invalid_window",
+          "answer": "時間窗的結束須晚於起始。跨日請寫明第二個日期，例如「明天 23:30 到後天 01:00」。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，11:00 到 07:00 比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "時間窗的結束須晚於起始。跨日請寫明第二個日期，例如「明天 23:30 到後天 01:00」。"
+            },
+            {
+              "階段": "Final",
+              "內容": "時間窗的結束須晚於起始。跨日請寫明第二個日期，例如「明天 23:30 到後天 01:00」。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 1
+        }
+      ],
+      "after_comparison": null,
+      "baseline_single": {},
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P14",
+      "name": "候選超過上限",
+      "expected": {
+        "status": "clarify",
+        "code": "invalid_window",
+        "scores": [],
+        "best": [],
+        "tool_calls": []
+      },
+      "expected_departures": [],
+      "before_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 到 11:00 每 15 分鐘比較出發時間。",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 到 11:00 每 15 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天從臺北車站到武嶺，07:00 到 11:00 每 15 分鐘比較出發時間。",
+          "status": "clarify",
+          "error_code": "invalid_window",
+          "answer": "每輪最多比較 9 個出發時間。請縮短時間窗或加大間隔。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天從臺北車站到武嶺，07:00 到 11:00 每 15 分鐘比較出發時間。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "每輪最多比較 9 個出發時間。請縮短時間窗或加大間隔。"
+            },
+            {
+              "階段": "Final",
+              "內容": "每輪最多比較 9 個出發時間。請縮短時間窗或加大間隔。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        }
+      ],
+      "after_comparison": null,
+      "baseline_single": {},
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true
+      },
+      "passed": true
+    },
+    {
+      "id": "P15",
+      "name": "缺起終點／補問後完成",
+      "expected": {
+        "status": "ok",
+        "scores": [
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "best": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "first_status": "clarify"
+      },
+      "expected_departures": [
+        "2026-11-23T07:00",
+        "2026-11-23T08:00",
+        "2026-11-23T09:00",
+        "2026-11-23T10:00",
+        "2026-11-23T11:00"
+      ],
+      "before_turns": [
+        {
+          "query": "明天 07:00 到 11:00 何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "single_departure",
+          "answer": "本階段一次查一個出發時間。請指定要查的出發時間。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天 07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。"
+            },
+            {
+              "階段": "Final",
+              "內容": "本階段一次查一個出發時間。請指定要查的出發時間。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 2
+        },
+        {
+          "query": "從臺北車站到武嶺。",
+          "status": "clarify",
+          "error_code": "missing_fields",
+          "answer": "還需要「出發時間」。可用「終點：武嶺」或「明天 08:00」補上。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "還需要「出發時間」。可用「終點：武嶺」或「明天 08:00」補上。"
+            },
+            {
+              "階段": "Final",
+              "內容": "還需要「出發時間」。可用「終點：武嶺」或「明天 08:00」補上。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 1
+        }
+      ],
+      "before_completed_comparison": false,
+      "after_turns": [
+        {
+          "query": "明天 07:00 到 11:00 何時出發較少遇雨？",
+          "status": "clarify",
+          "error_code": "missing_fields",
+          "answer": "還需要「起點、終點」。可用「終點：武嶺」或「明天 07:00 到 11:00」補上。",
+          "tools": [],
+          "tool_calls": [],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "明天 07:00 到 11:00 何時出發較少遇雨？"
+            },
+            {
+              "階段": "Decision",
+              "內容": "還需要「起點、終點」。可用「終點：武嶺」或「明天 07:00 到 11:00」補上。"
+            },
+            {
+              "階段": "Final",
+              "內容": "還需要「起點、終點」。可用「終點：武嶺」或「明天 07:00 到 11:00」補上。",
+              "狀態": "clarify"
+            }
+          ],
+          "elapsed_ms": 3
+        },
+        {
+          "query": "從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 45.00 分鐘。",
+          "tools": [
+            "route",
+            "forecast"
+          ],
+          "tool_calls": [
+            "get_route",
+            "compare_departures"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得比較條件，先查路線再規劃候選。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得路線，為各候選時刻使用同一批逐時預報。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "compare_departures",
+              "開始": "2026-11-23T07:00:00+08:00",
+              "結束": "2026-11-23T11:00:00+08:00",
+              "間隔分鐘": 60
+            },
+            {
+              "階段": "Observation",
+              "內容": "5 個候選，可評分 5 個。",
+              "來源": "受控合成資料",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 45.00 分鐘。"
+            },
+            {
+              "階段": "Final",
+              "內容": "預估降雨暴露最低，同分時刻為 11/23 07:00、11/23 08:00、11/23 09:00、11/23 10:00、11/23 11:00。暴露分數為 45.00 分鐘。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 4
+        }
+      ],
+      "after_comparison": {
+        "candidates": [
+          {
+            "departure": "2026-11-23 07:00:00+08:00",
+            "arrival": "2026-11-23 08:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 08:00:00+08:00",
+            "arrival": "2026-11-23 09:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 09:00:00+08:00",
+            "arrival": "2026-11-23 10:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 10:00:00+08:00",
+            "arrival": "2026-11-23 11:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          },
+          {
+            "departure": "2026-11-23 11:00:00+08:00",
+            "arrival": "2026-11-23 12:30:00+08:00",
+            "exposure_minutes": 45.0,
+            "peak_precipitation_mm": 1.25,
+            "missing_minutes": 0,
+            "status": "ok"
+          }
+        ],
+        "best_departures": [
+          "2026-11-23 07:00:00+08:00",
+          "2026-11-23 08:00:00+08:00",
+          "2026-11-23 09:00:00+08:00",
+          "2026-11-23 10:00:00+08:00",
+          "2026-11-23 11:00:00+08:00"
+        ],
+        "source": "受控合成資料",
+        "retrieved": "2026-11-22 12:00:00+08:00"
+      },
+      "baseline_single": {
+        "departure": "2026-11-23T08:00",
+        "exposure_minutes": 45.0,
+        "turn": {
+          "query": "2026-11-23 08:00 從臺北車站到武嶺。",
+          "status": "ok",
+          "error_code": "",
+          "answer": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+          "tools": [
+            "route",
+            "weather"
+          ],
+          "tool_calls": [
+            "get_route",
+            "get_weather"
+          ],
+          "trace": [
+            {
+              "階段": "User Input",
+              "內容": "2026-11-23 08:00 從臺北車站到武嶺。"
+            },
+            {
+              "階段": "Decision",
+              "內容": "欄位完整。需要取得一般機車道路與沿途取樣點。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_route",
+              "起點": "臺北車站",
+              "終點": "武嶺"
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料，36.0 km，3 個檢查點。",
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "已取得道路幾何與總行車時間，接著查各點 ETA 對應的時段。"
+            },
+            {
+              "階段": "Tool Call",
+              "內容": "get_weather",
+              "出發時間": "2026-11-23T08:00:00+08:00",
+              "檢查點": 3
+            },
+            {
+              "階段": "Observation",
+              "內容": "受控合成資料回傳 3 個檢查點。",
+              "缺值點": 0,
+              "HTTP": []
+            },
+            {
+              "階段": "Decision",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。"
+            },
+            {
+              "階段": "Final",
+              "內容": "取樣點最高逐時降水機率為 50%（測試起點）。 取樣點最高陣風為 20 km/h（測試起點）。 取樣點氣溫約 22–22 °C。",
+              "狀態": "ok"
+            }
+          ],
+          "elapsed_ms": 4
+        },
+        "minutes_saved": 0.0
+      },
+      "checks": {
+        "status_and_error": true,
+        "departures": true,
+        "scores": true,
+        "candidate_statuses": true,
+        "best_departures": true,
+        "last_turn_tools": true,
+        "batch_count": true,
+        "clarify_first_without_tools": true,
+        "baseline_single_weather_matches_fixture": true
+      },
+      "passed": true
+    }
+  ]
+}

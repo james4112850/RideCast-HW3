@@ -71,7 +71,7 @@ class HttpClient:
         for attempt in range(1, ATTEMPT_LIMIT + 1):
             try:
                 response = requests.request(method, url, timeout=(4, 12), headers={
-                    "User-Agent": USER_AGENT, "X-Client-Id": "ridecast-hw2",
+                    "User-Agent": USER_AGENT, "X-Client-Id": "ridecast-hw3",
                     "Accept-Language": "zh-TW,zh;q=0.9",
                 }, **kwargs)
             except requests.exceptions.SSLError:
@@ -110,9 +110,12 @@ def check_coordinate(lat: float, lon: float) -> bool:
     return south <= lat <= north and west <= lon <= east
 
 
+def final_forecast_hour(now: datetime) -> datetime:
+    return now.replace(hour=23, minute=0, second=0, microsecond=0) + timedelta(days=FORECAST_DAYS - 1)
+
+
 def forecast_targets(route: Route, depart: datetime, now: datetime) -> list[tuple[datetime, datetime, datetime]]:
-    # The final API timestamp is 23:00 on the last requested date.
-    final_hour = now.replace(hour=23, minute=0, second=0, microsecond=0) + timedelta(days=FORECAST_DAYS - 1)
+    final_hour = final_forecast_hour(now)
     slots = []
     for point in route.checkpoints:
         eta = depart + timedelta(seconds=round(point.seconds))
@@ -135,18 +138,35 @@ def read_metric(hourly: dict, key: str, index: int | None) -> float | None:
     return value
 
 
-def build_weather(route: Route, slots: list, payload: list[dict], source: str, retrieved: datetime) -> Weather:
+class HourlySeries:
+    def __init__(self, entry: dict):
+        hourly = entry.get("hourly", {}) if isinstance(entry, dict) else {}
+        self.hourly = hourly if isinstance(hourly, dict) else {}
+        times = self.hourly.get("time", [])
+        self.positions = {stamp: index for index, stamp in enumerate(times) if isinstance(stamp, str)} if isinstance(times, list) else {}
+
+    def value(self, key: str, time: datetime) -> float | None:
+        return read_metric(self.hourly, key, self.positions.get(time.strftime("%Y-%m-%dT%H:%M")))
+
+
+@dataclass(frozen=True)
+class Forecast:
+    locations: tuple[HourlySeries, ...]
+    source: str
+    retrieved: datetime
+
+
+def build_forecast(route: Route, payload: list[dict], source: str, retrieved: datetime) -> Forecast:
     if len(payload) != len(route.checkpoints):
         raise ToolError("invalid_response", "天氣服務回傳的地點數量不符。請稍後重新查詢。")
+    return Forecast(tuple(HourlySeries(entry) for entry in payload), source, retrieved)
+
+
+def build_weather(route: Route, slots: list, payload: list[dict], source: str, retrieved: datetime) -> Weather:
+    forecast = build_forecast(route, payload, source, retrieved)
     rows = []
-    for point, (eta, start, end), entry in zip(route.checkpoints, slots, payload, strict=True):
-        hourly = entry.get("hourly", {}) if isinstance(entry, dict) else {}
-        hourly = hourly if isinstance(hourly, dict) else {}
-        times = hourly.get("time", [])
-        positions = {stamp: index for index, stamp in enumerate(times) if isinstance(stamp, str)} if isinstance(times, list) else {}
-        start_index = positions.get(start.strftime("%Y-%m-%dT%H:%M"))
-        end_index = positions.get(end.strftime("%Y-%m-%dT%H:%M"))
-        values = [read_metric(hourly, key, start_index if key == TEMPERATURE else end_index) for key in METRICS]
+    for point, (eta, start, end), series in zip(route.checkpoints, slots, forecast.locations, strict=True):
+        values = [series.value(key, start if key == TEMPERATURE else end) for key in METRICS]
         rows.append(WeatherRow(point, eta, start, end, *values))
     return Weather(tuple(rows), source, retrieved)
 
@@ -226,17 +246,25 @@ class LiveTools:
             raise ToolError("invalid_route", "路線服務缺少可用的道路、距離或行車時間。請調整起終點。") from None
         return Route(first, last, km, seconds, checkpoints, "Valhalla／OpenStreetMap（一般機車）")
 
-    def get_weather(self, route: Route, depart: datetime, now: datetime) -> Weather:
-        slots = forecast_targets(route, depart, now)
+    def request_forecast(self, route: Route, **dates) -> list[dict]:
         payload = self.http.request("Open-Meteo", "GET", self.forecast, params={
             "latitude": ",".join(f"{point.lat:.5f}" for point in route.checkpoints),
             "longitude": ",".join(f"{point.lon:.5f}" for point in route.checkpoints),
-            "hourly": ",".join(METRICS), "timezone": "Asia/Taipei", "forecast_days": FORECAST_DAYS,
+            "hourly": ",".join(METRICS), "timezone": "Asia/Taipei", **dates,
             "wind_speed_unit": "kmh", "precipitation_unit": "mm", "temperature_unit": "celsius",
         })
         if not isinstance(payload, list):
             raise ToolError("invalid_response", "Open-Meteo 未回傳多地點預報。請稍後再試。")
+        return payload
+
+    def get_weather(self, route: Route, depart: datetime, now: datetime) -> Weather:
+        slots = forecast_targets(route, depart, now)
+        payload = self.request_forecast(route, forecast_days=FORECAST_DAYS)
         return build_weather(route, slots, payload, "Open-Meteo 逐時預報", datetime.now(TAIPEI))
+
+    def get_forecast(self, route: Route, now: datetime, start: datetime, end: datetime) -> Forecast:
+        payload = self.request_forecast(route, start_date=start.date().isoformat(), end_date=end.date().isoformat())
+        return build_forecast(route, payload, "Open-Meteo 逐時預報", datetime.now(TAIPEI))
 
 
 class DemoTools:
@@ -258,9 +286,22 @@ class DemoTools:
         slots = forecast_targets(route, depart, now)
         payload = []
         for index, (_, start, end) in enumerate(slots):
-            pattern = self.fixture["weather"][index % len(self.fixture["weather"])]
-            sample = pattern["early" if end.hour <= 12 and end.hour > 0 else "late"]
             hourly = {"time": [start.strftime("%Y-%m-%dT%H:%M"), end.strftime("%Y-%m-%dT%H:%M")]}
-            hourly.update({key: [value, value] for key, value in zip(METRICS, sample, strict=True)})
+            hourly.update({key: [value, value] for key, value in zip(METRICS, self.sample(index, end), strict=True)})
             payload.append({"hourly": hourly})
         return build_weather(route, slots, payload, "合成天氣／課堂展示", now)
+
+    def sample(self, index: int, hour_end: datetime) -> list[float]:
+        pattern = self.fixture["weather"][index % len(self.fixture["weather"])]
+        return pattern["early" if 0 < hour_end.hour <= 12 else "late"]
+
+    def get_forecast(self, route: Route, now: datetime, start: datetime, end: datetime) -> Forecast:
+        first = start.replace(minute=0, second=0, microsecond=0)
+        stamps = [first + timedelta(hours=hour) for hour in range((end - first) // timedelta(hours=1) + 1)]
+        payload = []
+        for index in range(len(route.checkpoints)):
+            hourly = {"time": [stamp.strftime("%Y-%m-%dT%H:%M") for stamp in stamps]}
+            for metric, values in zip(METRICS, zip(*(self.sample(index, stamp) for stamp in stamps)), strict=True):
+                hourly[metric] = list(values)
+            payload.append({"hourly": hourly})
+        return build_forecast(route, payload, "合成天氣／課堂展示", now)

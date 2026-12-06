@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && useradd --create-home --uid 10001 ridecast
 COPY ridecast ./ridecast
 COPY tests ./tests
+COPY experiment ./experiment
 COPY app.py ./
 COPY .streamlit ./.streamlit
 

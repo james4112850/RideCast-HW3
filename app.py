@@ -4,8 +4,8 @@ import os
 import streamlit as st
 
 from ridecast.agent import Memory, RideCast
-from ridecast.cli import serialize, weather_table
-from ridecast.config import DEMO_QUERY
+from ridecast.cli import comparison_table, serialize, weather_table
+from ridecast.config import DEMO_COMPARE_QUERY, DEMO_QUERY
 
 
 st.set_page_config(page_title="RideCast｜沿途天氣", page_icon="🌦️", layout="wide")
@@ -16,7 +16,7 @@ st.html("""<style>
 [data-testid=stMetricValue] {font-size: clamp(1rem, 2.5vw, 1.45rem);}
 </style>""")
 st.title("RideCast 沿途天氣")
-st.caption("用機車路線與預計經過時間，查詢各路段的逐時天氣。時間皆為臺灣時間。")
+st.caption("查詢機車沿途的逐時天氣，或比較不同出發時刻的降雨暴露。時間皆為臺灣時間。")
 
 with st.sidebar:
     st.header("查詢設定")
@@ -46,6 +46,7 @@ def show_turn(turn, index):
         else:
             st.write(turn["answer"])
         report = turn.get("report")
+        comparison = turn.get("comparison")
         if report:
             memory = turn["memory"]
             route = memory.route
@@ -63,6 +64,16 @@ def show_turn(turn, index):
             })
             st.caption(f"路線 {route.source} · 天氣 {report.source} · 資料時間 {report.retrieved:%Y/%m/%d %H:%M:%S}")
             st.caption("ETA 依路線累積里程比例估算，未計入停留。氣溫取時段起始值，降水與陣風取表列區間。")
+        if comparison:
+            route = turn["memory"].route
+            st.text(f"{route.origin} → {route.destination} · {route.km:.1f} km")
+            st.dataframe(comparison_table(comparison), width="stretch", hide_index=True, placeholder="—", column_config={
+                "降雨暴露（分）": st.column_config.NumberColumn(format="%.2f"),
+                "最高逐時降水量（mm）": st.column_config.NumberColumn(format="%.1f"),
+            })
+            if comparison.retrieved:
+                st.caption(f"路線 {route.source} · 天氣 {comparison.source} · 資料時間 {comparison.retrieved:%Y/%m/%d %H:%M:%S}")
+            st.caption("分數按行車分鐘與逐時降水機率加權，分數越低代表預估暴露越少。最高逐時降水量單獨列供參考。")
         with st.expander("查看 Agent 執行追蹤"):
             st.caption(f"這一輪耗時 {turn['elapsed_ms']} ms")
             for entry in turn["trace"]:
@@ -79,16 +90,27 @@ for index, item in enumerate(st.session_state.history):
 
 example = None
 if not st.session_state.history:
-    st.markdown("**輸入起點、終點和出發時間**")
-    st.text(DEMO_QUERY)
-    if st.button("查詢範例行程", type="primary"):
+    st.markdown("**輸入起點、終點和出發時間，或指定比較時間窗**")
+    st.text(DEMO_COMPARE_QUERY)
+    single, planning = st.columns(2)
+    if single.button("查詢範例行程", width="stretch"):
         example = DEMO_QUERY
-elif st.session_state.memory.draft.depart and st.session_state.memory.route:
-    later, wind = st.columns(2)
-    if later.button("晚兩小時出發", width="stretch"):
+    if planning.button("比較範例時段", type="primary", width="stretch"):
+        example = DEMO_COMPARE_QUERY
+elif st.session_state.memory.route and st.session_state.memory.draft.key == st.session_state.memory.route_key:
+    departure = st.session_state.memory.draft.depart
+    planning, later, wind = st.columns(3)
+    if planning.button("比較 07:00 到 11:00", width="stretch"):
+        day = departure.strftime("%Y-%m-%d") if departure else "明天"
+        example = f"{day} 07:00 到 11:00 何時出發較少遇雨？"
+    if departure and later.button("晚兩小時出發", width="stretch"):
         example = "晚兩個小時出發呢"
-    if wind.button("沿途陣風", width="stretch"):
+    if departure and wind.button("沿途陣風", width="stretch"):
         example = "沿途陣風呢"
+    latest = st.session_state.history[-1].get("comparison")
+    if latest and len(latest.best_departures) == 1:
+        if later.button("查詢最低分時刻的天氣", width="stretch"):
+            example = latest.best_departures[0].strftime("%Y-%m-%d %H:%M")
 
 user_query = st.chat_input("例如：明天 08:00 從臺北車站到武嶺", max_chars=500) or example
 if user_query:

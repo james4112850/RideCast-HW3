@@ -3,4 +3,5 @@
 .env
 **/__pycache__
 evidence
+experiment/results.json
 README.md

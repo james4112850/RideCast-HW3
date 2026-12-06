@@ -1,0 +1,137 @@
+{
+  "description": "作業 3 受控合成資料。hours 與 locations 的時間鍵是逐時區間的結束時間，locations 使用從 0 開始的檢查點索引。",
+  "now": "2026-11-22T12:00+08:00",
+  "route": {
+    "origin": "臺北車站",
+    "destination": "武嶺",
+    "km": 36,
+    "checkpoints": [
+      {"minutes": 0, "km": 0, "lat": 25.04772, "lon": 121.51712, "district": "測試起點"},
+      {"minutes": 30, "km": 12, "lat": 24.965, "lon": 121.54, "district": "測試中點"},
+      {"minutes": 90, "km": 36, "lat": 24.83, "lon": 121.6, "district": "測試終點"}
+    ]
+  },
+  "standard_departures": [
+    "2026-11-23T07:00", "2026-11-23T08:00", "2026-11-23T09:00",
+    "2026-11-23T10:00", "2026-11-23T11:00"
+  ],
+  "standard_single_departure": "2026-11-23T08:00",
+  "cases": [
+    {
+      "id": "P01", "name": "早雨晚晴",
+      "queries": ["明天從臺北車站到武嶺，比較 07:00 到 11:00 何時出發較少遇雨？"],
+      "default_probability": 20,
+      "hours": {"2026-11-23T08:00": 90, "2026-11-23T09:00": 80, "2026-11-23T10:00": 60, "2026-11-23T11:00": 30},
+      "expected": {"status": "ok", "scores": [78, 66, 45, 24, 18], "best": [4]}
+    },
+    {
+      "id": "P02", "name": "早晴晚雨",
+      "queries": ["比較明天早上七點到十一點哪時出發較少遇雨，從臺北車站到武嶺。"],
+      "default_probability": 100,
+      "hours": {"2026-11-23T08:00": 0, "2026-11-23T09:00": 10, "2026-11-23T10:00": 40, "2026-11-23T11:00": 80, "2026-11-23T12:00": 90},
+      "expected": {"status": "ok", "scores": [3, 18, 48, 75, 84], "best": [0]}
+    },
+    {
+      "id": "P03", "name": "全天晴／全數同分",
+      "queries": ["明天從臺北車站到武嶺，07:00 至 11:00 比較出發時間。"],
+      "default_probability": 0,
+      "expected": {"status": "ok", "scores": [0, 0, 0, 0, 0], "best": [0, 1, 2, 3, 4]}
+    },
+    {
+      "id": "P04", "name": "全天雨／全數同分",
+      "queries": ["明天從臺北車站到武嶺，07:00～11:00 比較出發時間。"],
+      "default_probability": 80,
+      "expected": {"status": "ok", "scores": [72, 72, 72, 72, 72], "best": [0, 1, 2, 3, 4]}
+    },
+    {
+      "id": "P05", "name": "中段局部降雨",
+      "queries": ["明天從臺北車站到武嶺，早上七點到十一點間何時出發較少遇雨？"],
+      "default_probability": 40,
+      "locations": {"1": {"2026-11-23T08:00": 100, "2026-11-23T09:00": 60, "2026-11-23T10:00": 0, "2026-11-23T11:00": 0, "2026-11-23T12:00": 60, "2026-11-23T13:00": 100}},
+      "expected": {"status": "ok", "scores": [60, 30, 12, 30, 60], "best": [2]}
+    },
+    {
+      "id": "P06", "name": "半小時間隔與分段加權",
+      "queries": ["起點：臺北車站；終點：武嶺；明天 07:30 到 09:00，每半小時比較出發時間。"],
+      "default_probability": 0,
+      "locations": {
+        "0": {"2026-11-23T08:00": 80, "2026-11-23T09:00": 10, "2026-11-23T10:00": 90},
+        "1": {"2026-11-23T09:00": 20, "2026-11-23T10:00": 50, "2026-11-23T11:00": 100}
+      },
+      "departures": ["2026-11-23T07:30", "2026-11-23T08:00", "2026-11-23T08:30", "2026-11-23T09:00"],
+      "expected": {"status": "ok", "scores": [36, 24, 33, 72], "best": [1]}
+    },
+    {
+      "id": "P07", "name": "微幅差異／兩個最低分",
+      "queries": ["明天從臺北車站到武嶺，07:00 - 11:00 何時出發較少遇雨？"],
+      "default_probability": 30,
+      "locations": {"0": {"2026-11-23T08:00": 31, "2026-11-23T11:00": 31, "2026-11-23T12:00": 31}},
+      "expected": {"status": "ok", "scores": [27.3, 27, 27, 27.3, 27.3], "best": [1, 2]}
+    },
+    {
+      "id": "P08", "name": "跨午夜與跨日期時間窗",
+      "queries": ["從臺北車站到武嶺，明天 23:30 到後天 01:00，每 30 分鐘比較出發時間。"],
+      "default_probability": 0,
+      "locations": {
+        "0": {"2026-11-24T00:00": 100, "2026-11-24T01:00": 10},
+        "1": {"2026-11-24T01:00": 90, "2026-11-24T02:00": 20, "2026-11-24T03:00": 10}
+      },
+      "departures": ["2026-11-23T23:30", "2026-11-24T00:00", "2026-11-24T00:30", "2026-11-24T01:00"],
+      "single_departure": "2026-11-23T23:30",
+      "expected": {"status": "ok", "scores": [84, 36, 15, 9], "best": [3]}
+    },
+    {
+      "id": "P09", "name": "間隔未整除／保留時間窗終點",
+      "queries": ["明天從臺北車站到武嶺，08:00 到 09:10，每 45 分鐘比較出發時間。"],
+      "default_probability": 0,
+      "locations": {
+        "0": {"2026-11-23T09:00": 80},
+        "1": {"2026-11-23T09:00": 100, "2026-11-23T10:00": 40}
+      },
+      "departures": ["2026-11-23T08:00", "2026-11-23T08:45", "2026-11-23T09:10"],
+      "expected": {"status": "ok", "scores": [66, 30, 8], "best": [2]}
+    },
+    {
+      "id": "P10", "name": "對話追問／沿用路線",
+      "queries": ["明天 08:00 從臺北車站到武嶺。", "07:00 到 11:00 何時出發較少遇雨？"],
+      "default_probability": 50,
+      "locations": {"1": {"2026-11-23T08:00": 0, "2026-11-23T09:00": 0, "2026-11-23T10:00": 100, "2026-11-23T11:00": 100, "2026-11-23T12:00": 100, "2026-11-23T13:00": 100}},
+      "expected": {"status": "ok", "scores": [15, 45, 75, 75, 75], "best": [0], "tool_calls": ["compare_departures"]}
+    },
+    {
+      "id": "P11", "name": "部分時段缺降水機率",
+      "queries": ["明天從臺北車站到武嶺，比較 07:00 到 11:00 的出發時間。"],
+      "default_probability": 40,
+      "locations": {"1": {"2026-11-23T12:00": null}},
+      "expected": {"status": "partial", "code": "comparison_incomplete", "scores": [36, 36, 36, null, null], "best": [], "candidate_statuses": ["ok", "ok", "ok", "missing_probability", "missing_probability"]}
+    },
+    {
+      "id": "P12", "name": "部分抵達超出預報",
+      "queries": ["2026-11-28 從臺北車站到武嶺，比較 20:30 到 22:30 出發的時間。"],
+      "default_probability": 60,
+      "departures": ["2026-11-28T20:30", "2026-11-28T21:30", "2026-11-28T22:30"],
+      "single_departure": "2026-11-28T20:30",
+      "expected": {"status": "partial", "code": "comparison_incomplete", "scores": [54, 54, null], "best": [], "candidate_statuses": ["ok", "ok", "outside_forecast"]}
+    },
+    {
+      "id": "P13", "name": "時間窗逆序",
+      "queries": ["明天從臺北車站到武嶺，11:00 到 07:00 比較出發時間。"],
+      "default_probability": 30,
+      "departures": [],
+      "expected": {"status": "clarify", "code": "invalid_window", "scores": [], "best": [], "tool_calls": []}
+    },
+    {
+      "id": "P14", "name": "候選超過上限",
+      "queries": ["明天從臺北車站到武嶺，07:00 到 11:00 每 15 分鐘比較出發時間。"],
+      "default_probability": 30,
+      "departures": [],
+      "expected": {"status": "clarify", "code": "invalid_window", "scores": [], "best": [], "tool_calls": []}
+    },
+    {
+      "id": "P15", "name": "缺起終點／補問後完成",
+      "queries": ["明天 07:00 到 11:00 何時出發較少遇雨？", "從臺北車站到武嶺。"],
+      "default_probability": 50,
+      "expected": {"status": "ok", "scores": [45, 45, 45, 45, 45], "best": [0, 1, 2, 3, 4], "first_status": "clarify"}
+    }
+  ]
+}
